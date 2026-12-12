@@ -102,3 +102,7 @@ the role in the settings form, so the role can be installed again:
 ```
 drush pmu cucumber_user_role_tester -y
 ```
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
