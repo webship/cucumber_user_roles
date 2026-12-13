@@ -127,7 +127,6 @@ stylelint:
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT theme:install olivero claro -y
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme default olivero -y
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme admin claro -y
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval 'if (!\Drupal\node\Entity\NodeType::load("page")) { \Drupal\node\Entity\NodeType::create(["type" => "page", "name" => "Basic page"])->save(); } $n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
     # Module install. The six role sub-modules are installed up front so the
     # suite can assert the roles, their permissions and their dashboards.
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT en cucumber_user_roles -y
@@ -140,6 +139,9 @@ stylelint:
         cucumber_user_role_product_owner
         -y
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT cache:rebuild
+    # No content types and no /node view on Drupal 11.5: open on a published Basic page, made last
+    # so the content of the build keeps its IDs.
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval 'if (!\Drupal\node\Entity\NodeType::load("page")) { \Drupal\node\Entity\NodeType::create(["type" => "page", "name" => "Basic page"])->save(); } $n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
     # Per-role test users are provisioned by the first scenario in the suite
     # (01-01-01-users-login.feature, "Webmaster can log in and provision
     # testing users"), so no separate drush step is needed here.
